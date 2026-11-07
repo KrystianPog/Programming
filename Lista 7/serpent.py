@@ -1,5 +1,3 @@
-# lista 7 zadnaie 1
-
 import pygame
 import random
 import time
@@ -26,7 +24,7 @@ WIDTH = 720
 HEIGHT = 480
 cell_size = 40
 screen = pygame.display.set_mode([WIDTH,HEIGHT])
-pygame.display.set_caption("Wąż")
+pygame.display.set_caption("Serpent")
 
 # kolory
 WHITE = (255,255,255)
@@ -56,7 +54,7 @@ def draw_score(surf, text, size, x, y):
 
 def show_go_screen():
     screen.fill(LIGHT_BLUE)
-    draw_text(screen, "Snake", 64, WIDTH/2, HEIGHT/4)
+    draw_text(screen, "Serpent", 64, WIDTH/2, HEIGHT/4)
     draw_text(screen, "Arrow keys to move, Esc to quit.", 22, WIDTH/2, HEIGHT/2)
     draw_text(screen, "Press a key to begin.", 18, WIDTH/2, 3*HEIGHT/4)
     pygame.display.flip()
@@ -75,7 +73,7 @@ def show_go_screen():
 
 def show_end_screen():
     pygame.mixer.music.stop()
-    death_sound = pygame.mixer.Sound('Lista 7/Dźwięki/game_over.wav')
+    death_sound = pygame.mixer.Sound('Dźwięki/game_over.wav')
     death_sound.play()
 
     screen.fill(LIGHT_BLUE)
@@ -83,7 +81,7 @@ def show_end_screen():
     pygame.display.flip()
     time.sleep(2)
 
-    json_file = open('Lista 7/wyniki.json', 'r')
+    json_file = open('wyniki.json', 'r')
     data = json.load(json_file)
     highscores = [data[0]['1.'], data[0]['2.'], data[0]['3.']]
     highscores.append(score)
@@ -92,7 +90,7 @@ def show_end_screen():
     data[0]['2.'] = highscores[1]
     data[0]['3.'] = highscores[2]
     json_string = json.dumps(data)
-    json_file = open('Lista 7/wyniki.json', 'w')
+    json_file = open('wyniki.json', 'w')
     json_file.write(json_string)
 
     screen.fill(LIGHT_BLUE)
@@ -128,23 +126,23 @@ class SNAKE:
         self.new_element = False
 
         # wczytywanie grafik węża
-        self.head_up = pygame.image.load('Lista 7/Grafiki/head_up.png').convert_alpha()
-        self.head_down = pygame.image.load('Lista 7/Grafiki/head_down.png').convert_alpha()
-        self.head_right = pygame.image.load('Lista 7/Grafiki/head_right.png').convert_alpha()
-        self.head_left = pygame.image.load('Lista 7/Grafiki/head_left.png').convert_alpha()
+        self.head_up = pygame.image.load('Grafiki/head_up.png').convert_alpha()
+        self.head_down = pygame.image.load('Grafiki/head_down.png').convert_alpha()
+        self.head_right = pygame.image.load('Grafiki/head_right.png').convert_alpha()
+        self.head_left = pygame.image.load('Grafiki/head_left.png').convert_alpha()
 		
-        self.tail_up = pygame.image.load('Lista 7/Grafiki/tail_up.png').convert_alpha()
-        self.tail_down = pygame.image.load('Lista 7/Grafiki/tail_down.png').convert_alpha()
-        self.tail_right = pygame.image.load('Lista 7/Grafiki/tail_right.png').convert_alpha()
-        self.tail_left = pygame.image.load('Lista 7/Grafiki/tail_left.png').convert_alpha()
+        self.tail_up = pygame.image.load('Grafiki/tail_up.png').convert_alpha()
+        self.tail_down = pygame.image.load('Grafiki/tail_down.png').convert_alpha()
+        self.tail_right = pygame.image.load('Grafiki/tail_right.png').convert_alpha()
+        self.tail_left = pygame.image.load('Grafiki/tail_left.png').convert_alpha()
 
-        self.body_vertical = pygame.image.load('Lista 7/Grafiki/body_vertical.png').convert_alpha()
-        self.body_horizontal = pygame.image.load('Lista 7/Grafiki/body_horizontal.png').convert_alpha()
+        self.body_vertical = pygame.image.load('Grafiki/body_vertical.png').convert_alpha()
+        self.body_horizontal = pygame.image.load('Grafiki/body_horizontal.png').convert_alpha()
 
-        self.body_NE = pygame.image.load('Lista 7/Grafiki/body_NE.png').convert_alpha()
-        self.body_ES = pygame.image.load('Lista 7/Grafiki/body_ES.png').convert_alpha()
-        self.body_SW = pygame.image.load('Lista 7/Grafiki/body_SW.png').convert_alpha()
-        self.body_WN = pygame.image.load('Lista 7/Grafiki/body_WN.png').convert_alpha()
+        self.body_NE = pygame.image.load('Grafiki/body_NE.png').convert_alpha()
+        self.body_ES = pygame.image.load('Grafiki/body_ES.png').convert_alpha()
+        self.body_SW = pygame.image.load('Grafiki/body_SW.png').convert_alpha()
+        self.body_WN = pygame.image.load('Grafiki/body_WN.png').convert_alpha()
 
     def update_head(self):
         relation = self.body[1] - self.body[0]
@@ -231,7 +229,7 @@ while running:
     # plansza początkowa i inicjalizacja gry
     if game_over:
         show_go_screen()
-        pygame.mixer.music.load("Lista 7/Dźwięki/Snowland Loop.wav")
+        pygame.mixer.music.load("Dźwięki/Snowland Loop.wav")
         pygame.mixer.music.play(loops=-1)
         game_over = False
 
@@ -251,7 +249,7 @@ while running:
                 score += 10
 
                 # "Chewing, Breadstick, Single, G.wav" by InspectorJ (www.jshaw.co.uk) of Freesound.org
-                crunch_sound = pygame.mixer.Sound('Lista 7/Dźwięki/crunch.wav')
+                crunch_sound = pygame.mixer.Sound('Dźwięki/crunch.wav')
                 crunch_sound.play()
 
             for block in snake.body[1:]:
@@ -290,7 +288,7 @@ while running:
     snake.draw_snake()
     draw_score(screen, f'Score: {score}', 20, 0, 20)
 
-    apple = pygame.image.load('Lista 7/Grafiki/apple.png').convert_alpha()
+    apple = pygame.image.load('Grafiki/apple.png').convert_alpha()
     fruit_rect = pygame.Rect(fruit_position.x * cell_size, fruit_position.y * cell_size, cell_size, cell_size)
     screen.blit(apple, fruit_rect)
 
